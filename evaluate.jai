@@ -58,7 +58,7 @@ evaluate_node_or_return :: (script: *Script, node: *Node, provided_storage: *voi
     // log("% -> %", node, as_type(node.value_type));
     
     value := script.evaluate_node(script, node, provided_storage, flags);
-    if has_error(script)  `return NULL_ANY;
+    if has_error(script)  return,invoker NULL_ANY;
     return value;
 }
 

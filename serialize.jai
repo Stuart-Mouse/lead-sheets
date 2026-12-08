@@ -21,7 +21,7 @@ get_type_name :: (script: *Script, type: *Type_Info) -> string {
 
 // TODO: need to figure out how to organize things so that we don't need to call this before being able to print things properly.
 // we can probably just pass Formatters manually in the places where it matters, but for now this is a little hotfix of sorts
-push_print_style :: () #expand {
+push_print_style :: (caller_scope := #scope_caller) #expand {
     previous_print_style := context.print_style;
     
     context.print_style = .{
@@ -30,7 +30,7 @@ push_print_style :: () #expand {
         }
     };
     
-    `defer context.print_style = previous_print_style;
+    defer,scope(caller_scope) context.print_style = previous_print_style;
 }
 
 SPACES_STRING :: "                "; // 16 characters long
@@ -82,7 +82,7 @@ print_node_or_return :: (
     builder:    *String_Builder,
     indent:     int,
 ) #expand {
-    if !script.print_node(script, node, builder, indent)  `return false;
+    if !script.print_node(script, node, builder, indent)  return,invoker false;
 }
 
 default_print_node :: (

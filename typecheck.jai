@@ -22,7 +22,7 @@ typecheck_node_or_return :: (
     value_type:     *Type_Info
 ) #expand {
     result := script.typecheck_node(script, node, check_flags, hint_type);
-    if has_error(script) then `return;
+    if has_error(script) then return,invoker;
     assert(node.value_type != null, "Node returned null value_type, but no error was set!");
     return result;
 }
